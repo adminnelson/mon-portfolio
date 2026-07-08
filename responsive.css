@@ -1,0 +1,79 @@
+/* =========================================================
+   BREAKPOINT: 1200px
+========================================================= */
+@media (max-width:1200px){
+  .container{ padding:0 40px; }
+  .hero__title{ font-size:48px; }
+  .skills-grid{ grid-template-columns:repeat(2,1fr); }
+}
+
+/* =========================================================
+   BREAKPOINT: 992px — tablette / nav mobile
+========================================================= */
+@media (max-width:992px){
+  .nav{ display:none; }
+  .hamburger{ display:flex; }
+
+  .hero__inner{ grid-template-columns:1fr; text-align:center; }
+  .hero__desc{ margin-left:auto; margin-right:auto; }
+  .hero__actions{ justify-content:center; }
+  .hero__stats{ justify-content:center; }
+  .hero__visual{ order:-1; margin-bottom:24px; }
+  .hero__frame{ max-width:320px; }
+
+  .contact__grid{ grid-template-columns:1fr; gap:48px; }
+
+  .header__controls .lang-switch,
+  .header__controls #resumeBtn{ display:none; }
+}
+
+/* =========================================================
+   BREAKPOINT: 768px — mobile large
+========================================================= */
+@media (max-width:768px){
+  .container{ padding:0 24px; }
+  .section{ padding:80px 0; }
+
+  .hero{ padding-top:calc(var(--header-h) + 48px); padding-bottom:72px; }
+  .hero__title{ font-size:36px; }
+  .hero__desc{ font-size:16px; }
+
+  .section__title{ font-size:30px; }
+  .section__subtitle{ font-size:15.5px; }
+
+  .skills-grid{ grid-template-columns:1fr 1fr; gap:16px; }
+  .skill-card{ padding:24px 20px; }
+
+  .timeline{ padding-left:32px; }
+  .timeline__marker{ left:-32px; width:16px; height:16px; }
+
+  .projects-grid{ grid-template-columns:1fr; }
+
+  .contact__form{ padding:28px; }
+  .contact__title{ font-size:28px; }
+
+  .footer__inner{ flex-direction:column; align-items:flex-start; }
+}
+
+/* =========================================================
+   BREAKPOINT: 576px — mobile
+========================================================= */
+@media (max-width:576px){
+  .logo{ font-size:21px; }
+  .btn{ padding:12px 20px; font-size:13.5px; }
+
+  .hero__title{ font-size:29px; }
+  .hero__actions{ flex-direction:column; width:100%; }
+  .hero__actions .btn{ width:100%; }
+  .hero__stats{ flex-direction:column; }
+  .stat-card{ width:100%; }
+
+  .skills-grid{ grid-template-columns:1fr; }
+
+  .filters{ gap:8px; }
+  .filter-btn{ padding:8px 14px; font-size:13px; }
+
+  .floating-chip{ display:none; }
+
+  .back-to-top{ right:16px; bottom:16px; width:42px; height:42px; }
+}

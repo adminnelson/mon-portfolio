@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nelson Meli — Ingénieur Télécoms &amp; Data Science</title>
+<meta name="description" content="Portfolio de Nelson Meli Djiala, étudiant ingénieur en Télécommunications, Data Science, IA et IoT. Découvrez mes projets, compétences et parcours.">
+<meta name="theme-color" content="#004AC6">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<!-- Signal loader (signature motif) -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="signal-bars">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#accueil" class="logo">Nelson Meli</a>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <ul class="nav__list">
+        <li><a href="#accueil" class="nav__link active" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="#apropos" class="nav__link" data-i18n="nav.about">À propos</a></li>
+        <li><a href="#competences" class="nav__link" data-i18n="nav.skills">Compétences</a></li>
+        <li><a href="#projets" class="nav__link" data-i18n="nav.projects">Projets</a></li>
+        <li><a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
+    </nav>
+
+    <div class="header__controls">
+      <button class="lang-switch" id="langSwitch" aria-label="Changer de langue" title="Changer de langue">
+        <span class="lang-option active" data-lang="fr">FR</span>
+        <span class="lang-sep">|</span>
+        <span class="lang-option" data-lang="en">EN</span>
+      </button>
+
+      <button class="theme-switch" id="themeSwitch" aria-label="Basculer le thème sombre">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <a href="#" class="btn btn--gradient btn--sm" id="resumeBtn" data-i18n="nav.resume">Télécharger CV</a>
+
+      <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#accueil" class="mobile-link" data-i18n="nav.home">Accueil</a></li>
+    <li><a href="#apropos" class="mobile-link" data-i18n="nav.about">À propos</a></li>
+    <li><a href="#competences" class="mobile-link" data-i18n="nav.skills">Compétences</a></li>
+    <li><a href="#projets" class="mobile-link" data-i18n="nav.projects">Projets</a></li>
+    <li><a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="accueil">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__grid"></div>
+    <div class="hero__glow hero__glow--1"></div>
+    <div class="hero__glow hero__glow--2"></div>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__content reveal">
+      <div class="badge">
+        <span class="badge__dot"></span>
+        <span data-i18n="hero.badge">DISPONIBLE POUR COLLABORATION</span>
+      </div>
+
+      <h1 class="hero__title">
+        <span data-i18n="hero.title.pre">Construire des</span>
+        <span class="gradient-text" data-i18n="hero.title.mid">systèmes intelligents</span>
+        <span data-i18n="hero.title.post">grâce aux données, à l'IA et aux télécoms</span>
+      </h1>
+
+      <p class="hero__desc" data-i18n="hero.desc">
+        Je suis Nelson Meli Djiala, étudiant ingénieur passionné par la Data Science, l'Intelligence Artificielle, les Télécommunications et l'IoT. Je développe des solutions innovantes répondant à des problématiques concrètes.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#projets" class="btn btn--gradient" data-i18n="hero.cta1">Explorer les Projets</a>
+        <a href="#" class="btn btn--outline" data-i18n="hero.cta2">Télécharger CV</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat-card">
+          <span class="stat-card__num">10+</span>
+          <span class="stat-card__label" data-i18n="hero.stat1">PROJETS RÉALISÉS</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__num stat-card__num--sm" data-i18n="hero.stat2val">Télécom &amp; IA</span>
+          <span class="stat-card__label" data-i18n="hero.stat2">DOMAINES D'EXPERTISE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual reveal">
+      <div class="hero__frame">
+        <img src="assets/ingenieur.avif" alt="Portrait de Nelson Meli" class="hero__image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="hero__placeholder">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Photo à venir</span>
+        </div>
+        <div class="hero__ring"></div>
+        <div class="floating-chip floating-chip--1">
+          <span class="signal-bars signal-bars--sm"><span></span><span></span><span></span><span></span></span>
+          <span>4G/5G</span>
+        </div>
+        <div class="floating-chip floating-chip--2">
+          <span>🐍</span>
+          <span>Python · ML</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#apropos" class="scroll-cue" aria-label="Défiler vers le bas">
+    <span></span>
+  </a>
+</section>
+
+<!-- ============ ABOUT / PARCOURS ============ -->
+<section class="section" id="apropos">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow" data-i18n="about.eyebrow">Parcours</span>
+      <h2 class="section__title" data-i18n="about.title">Mon Parcours</h2>
+      <p class="section__subtitle" data-i18n="about.subtitle">
+        De la maîtrise des couches physiques des télécommunications à la création de modèles intelligents pour résoudre des problèmes concrets.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline__item reveal">
+        <div class="timeline__marker"></div>
+        <div class="timeline__card">
+          <span class="timeline__date">2024 — Présent</span>
+          <h3 class="timeline__title" data-i18n="about.item1.title">Nexus AI-Telecom</h3>
+          <p class="timeline__desc" data-i18n="about.item1.desc">Focus sur l'intégration des solutions de santé IoT avec des infrastructures cloud avancées.</p>
+        </div>
+      </div>
+
+      <div class="timeline__item reveal">
+        <div class="timeline__marker"></div>
+        <div class="timeline__card">
+          <span class="timeline__date">2023</span>
+          <h3 class="timeline__title" data-i18n="about.item2.title">Formation &amp; Stages</h3>
+          <p class="timeline__desc" data-i18n="about.item2.desc">Expérience pratique chez Inchtech Sarl sur les architectures logicielles et l'optimisation réseau.</p>
+        </div>
+      </div>
+
+      <div class="timeline__item reveal">
+        <div class="timeline__marker"></div>
+        <div class="timeline__card">
+          <span class="timeline__date">2020 — 2024</span>
+          <h3 class="timeline__title" data-i18n="about.item3.title">Formation à SUP'PTIC</h3>
+          <p class="timeline__desc" data-i18n="about.item3.desc">Cursus d'ingénieur des travaux en Télécommunications.</p>
+        </div>
+      </div>
+
+      <div class="timeline__line" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section section--alt" id="competences">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow" data-i18n="skills.eyebrow">Expertise</span>
+      <h2 class="section__title" data-i18n="skills.title">Maîtrise Technique</h2>
+      <p class="section__subtitle" data-i18n="skills.subtitle">Un arsenal polyvalent sur toute la chaîne technologique</p>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-card__icon">📡</div>
+        <h3 class="skill-card__title" data-i18n="skills.card1">Télécom</h3>
+        <div class="skill-bar">
+          <div class="skill-bar__head">
+            <span>GPON / FTTH</span><span class="skill-bar__pct">90%</span>
+          </div>
+          <div class="skill-bar__track"><div class="skill-bar__fill" data-value="90"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar__head">
+            <span data-i18n="skills.card1.item2">Fibre Optique</span><span class="skill-bar__pct">85%</span>
+          </div>
+          <div class="skill-bar__track"><div class="skill-bar__fill" data-value="85"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card__icon">🧠</div>
+        <h3 class="skill-card__title" data-i18n="skills.card2">Data &amp; IA</h3>
+        <div class="skill-bar">
+          <div class="skill-bar__head">
+            <span>Python / Scikit</span><span class="skill-bar__pct">95%</span>
+          </div>
+          <div class="skill-bar__track"><div class="skill-bar__fill" data-value="95"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar__head">
+            <span>TensorFlow</span><span class="skill-bar__pct">80%</span>
+          </div>
+          <div class="skill-bar__track"><div class="skill-bar__fill" data-value="80"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card__icon">💻</div>
+        <h3 class="skill-card__title" data-i18n="skills.card3">Logiciel</h3>
+        <div class="skill-bar">
+          <div class="skill-bar__head">
+            <span>Java / Spring</span><span class="skill-bar__pct">85%</span>
+          </div>
+          <div class="skill-bar__track"><div class="skill-bar__fill" data-value="85"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar__head">
+            <span data-i18n="skills.card3.item2">Flutter / Mobile</span><span class="skill-bar__pct">90%</span>
+          </div>
+          <div class="skill-bar__track"><div class="skill-bar__fill" data-value="90"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-card__icon">☁️</div>
+        <h3 class="skill-card__title" data-i18n="skills.card4">Cloud &amp; Ops</h3>
+        <div class="skill-bar">
+          <div class="skill-bar__head">
+            <span>Docker / K8s</span><span class="skill-bar__pct">75%</span>
+          </div>
+          <div class="skill-bar__track"><div class="skill-bar__fill" data-value="75"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar__head">
+            <span>Git / CI-CD</span><span class="skill-bar__pct">90%</span>
+          </div>
+          <div class="skill-bar__track"><div class="skill-bar__fill" data-value="90"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projets">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow" data-i18n="projects.eyebrow">Portfolio</span>
+      <h2 class="section__title" data-i18n="projects.title">Travaux Sélectionnés</h2>
+      <p class="section__subtitle" data-i18n="projects.subtitle">Des solutions d'ingénierie pour des défis concrets</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="filter-btn active" data-filter="all" data-i18n="filters.all">Tous</button>
+      <button class="filter-btn" data-filter="telecom" data-i18n="filters.telecom">Télécom</button>
+      <button class="filter-btn" data-filter="data" data-i18n="filters.data">Data Science</button>
+      <button class="filter-btn" data-filter="ia" data-i18n="filters.ia">IA</button>
+      <button class="filter-btn" data-filter="iot" data-i18n="filters.iot">IoT</button>
+      <button class="filter-btn" data-filter="dev" data-i18n="filters.dev">Développement</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <article class="project-card reveal" data-category="iot dev">
+        <div class="project-card__top">
+          <div class="project-card__glyph">♥</div>
+          <div class="project-card__tags">
+            <span class="tag">IoT</span>
+            <span class="tag">HealthTech</span>
+          </div>
+        </div>
+        <h3 class="project-card__title">SaveCardio</h3>
+        <p class="project-card__desc" data-i18n="project.savecardio.desc">Écosystème IoT intégré pour le suivi des patients cardiovasculaires.</p>
+        <div class="project-card__actions">
+          <a href="#" class="link-arrow" data-i18n="project.link.case">Étude de cas →</a>
+          <a href="#" class="link-arrow" data-i18n="project.link.github">GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-category="dev telecom">
+        <div class="project-card__top">
+          <div class="project-card__glyph">🗺️</div>
+          <div class="project-card__tags">
+            <span class="tag">React</span>
+            <span class="tag">Télécom</span>
+          </div>
+        </div>
+        <h3 class="project-card__title">NetCam</h3>
+        <p class="project-card__desc" data-i18n="project.netcam.desc">Carte interactive de couverture réseau mobile au Cameroun, comparaison multi-opérateurs et conformité ART.</p>
+        <div class="project-card__actions">
+          <a href="#" class="link-arrow" data-i18n="project.link.case">Étude de cas →</a>
+          <a href="#" class="link-arrow" data-i18n="project.link.github">GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-category="dev">
+        <div class="project-card__top">
+          <div class="project-card__glyph">🔍</div>
+          <div class="project-card__tags">
+            <span class="tag">Mobile</span>
+            <span class="tag">Social Impact</span>
+          </div>
+        </div>
+        <h3 class="project-card__title">HelpFind</h3>
+        <p class="project-card__desc" data-i18n="project.helpfind.desc">Plateforme communautaire pour accélérer la recherche de personnes disparues.</p>
+        <div class="project-card__actions">
+          <a href="#" class="link-arrow" data-i18n="project.link.demo">Démo →</a>
+          <a href="#" class="link-arrow" data-i18n="project.link.github">GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-category="dev">
+        <div class="project-card__top">
+          <div class="project-card__glyph">🎬</div>
+          <div class="project-card__tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">Auth</span>
+          </div>
+        </div>
+        <h3 class="project-card__title">NelFlix</h3>
+        <p class="project-card__desc" data-i18n="project.nelflix.desc">Application de streaming vidéo bâtie avec Next.js et une authentification sécurisée.</p>
+        <div class="project-card__actions">
+          <a href="#" class="link-arrow" data-i18n="project.link.demo">Démo →</a>
+          <a href="#" class="link-arrow" data-i18n="project.link.github">GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-category="telecom data">
+        <div class="project-card__top">
+          <div class="project-card__glyph">📍</div>
+          <div class="project-card__tags">
+            <span class="tag">QGIS</span>
+            <span class="tag">SIG</span>
+          </div>
+        </div>
+        <h3 class="project-card__title">SIG Bangang</h3>
+        <p class="project-card__desc" data-i18n="project.sig.desc">Système d'information géographique pour l'aide à la décision de déploiement d'infrastructures télécoms.</p>
+        <div class="project-card__actions">
+          <a href="#" class="link-arrow" data-i18n="project.link.case">Étude de cas →</a>
+          <a href="#" class="link-arrow" data-i18n="project.link.github">GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-category="telecom">
+        <div class="project-card__top">
+          <div class="project-card__glyph">📶</div>
+          <div class="project-card__tags">
+            <span class="tag">ADS</span>
+            <span class="tag">CST</span>
+          </div>
+        </div>
+        <h3 class="project-card__title">Antenne Patch 2.5 GHz</h3>
+        <p class="project-card__desc" data-i18n="project.antenna.desc">Conception et simulation d'une antenne microstrip pour applications RF.</p>
+        <div class="project-card__actions">
+          <a href="#" class="link-arrow" data-i18n="project.link.case">Étude de cas →</a>
+          <a href="#" class="link-arrow" data-i18n="project.link.github">GitHub →</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="filters-empty" id="filtersEmpty" data-i18n="filters.empty" hidden>Aucun projet ne correspond à ce filtre pour le moment.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section--alt" id="contact">
+  <div class="container contact__grid">
+
+    <div class="contact__info reveal">
+      <h2 class="contact__title">
+        <span data-i18n="contact.title.pre">Bâtissons des technologies</span>
+        <span class="gradient-text" data-i18n="contact.title.highlight">impactantes</span>
+        <span data-i18n="contact.title.post">ensemble.</span>
+      </h2>
+      <p class="contact__desc" data-i18n="contact.desc">
+        Qu'il s'agisse d'un défi technique en IA ou d'un déploiement réseau, je suis prêt à concrétiser votre vision.
+      </p>
+      <a href="mailto:hello@nelsonmeli.com" class="contact__email">hello@nelsonmeli.com</a>
+
+      <div class="contact__socials">
+        <a href="#" aria-label="LinkedIn" class="social-btn">in</a>
+        <a href="#" aria-label="GitHub" class="social-btn">gh</a>
+        <a href="mailto:hello@nelsonmeli.com" aria-label="Email" class="social-btn">@</a>
+      </div>
+    </div>
+
+    <form class="contact__form reveal" id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="name" data-i18n="contact.form.name">Nom complet</label>
+        <input type="text" id="name" name="name" required>
+        <span class="form-error" data-i18n="contact.form.name.error">Merci de renseigner votre nom.</span>
+      </div>
+      <div class="form-group">
+        <label for="email" data-i18n="contact.form.email">Adresse email</label>
+        <input type="email" id="email" name="email" required>
+        <span class="form-error" data-i18n="contact.form.email.error">Merci de renseigner une adresse email valide.</span>
+      </div>
+      <div class="form-group">
+        <label for="message" data-i18n="contact.form.message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <span class="form-error" data-i18n="contact.form.message.error">Merci de renseigner votre message.</span>
+      </div>
+      <button type="submit" class="btn btn--gradient btn--block" id="submitBtn">
+        <span class="btn__label" data-i18n="contact.form.submit">Envoyer Message</span>
+        <span class="btn__spinner" aria-hidden="true"></span>
+      </button>
+      <p class="form-success" id="formSuccess" data-i18n="contact.form.success" hidden>Message envoyé ! Je vous répondrai rapidement.</p>
+    </form>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__left">
+      <span class="footer__logo">Nelson Meli</span>
+      <p class="footer__copy" data-i18n="footer.copy">© 2024 Nelson Meli Djiala.<br>Engineering &amp; Data Science Portfolio.</p>
+    </div>
+    <div class="footer__right">
+      <a href="#" data-i18n="footer.linkedin">LinkedIn</a>
+      <a href="#" data-i18n="footer.github">GitHub</a>
+      <a href="mailto:hello@nelsonmeli.com" data-i18n="footer.email">Email</a>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+
+<script src="language.js"></script>
+<script src="theme.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
