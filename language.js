@@ -113,7 +113,7 @@
       'contact.form.success': 'Message envoyé ! Je vous répondrai rapidement.',
 
       // --- Footer ---
-      'footer.copy': '© 2024 Nelson Meli Djiala.<br>Engineering & Data Science Portfolio.',
+      'footer.copy': '© 2026 Nelson Meli Djiala.<br>Engineering & Data Science Portfolio.',
       'footer.linkedin': 'LinkedIn',
       'footer.github': 'GitHub',
       'footer.email': 'Email'
@@ -193,7 +193,7 @@
       'contact.form.submit': 'Send Message',
       'contact.form.success': "Message sent! I'll get back to you shortly.",
 
-      'footer.copy': '© 2024 Nelson Meli Djiala.<br>Engineering & Data Science Portfolio.',
+      'footer.copy': '© 2026 Nelson Meli Djiala.<br>Engineering & Data Science Portfolio.',
       'footer.linkedin': 'LinkedIn',
       'footer.github': 'GitHub',
       'footer.email': 'Email'
