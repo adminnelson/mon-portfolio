@@ -4,6 +4,7 @@
 ====================================================================
  Projet final — HTML5 / CSS3 / JavaScript vanilla
  Type : Single Page Application (SPA) avec navigation par ancres
+ lien GitHub : https://github.com/adminnelson/mon-portfolio
 ====================================================================
 
 
