@@ -1,38 +1,61 @@
-/* =========================================================
-   BREAKPOINT: 1200px
-========================================================= */
+/* ============================================================
+   RESPONSIVE.CSS — adaptation du site aux petits écrans
+   ============================================================
+   Ce fichier ne contient QUE des "media queries" : des blocs
+   conditionnels qui appliquent des styles uniquement si la largeur
+   de l'écran (viewport) respecte une condition.
+
+   @media (max-width:992px){ ... } = "applique ces styles seulement
+   si l'écran fait 992px de large OU MOINS" (tablette, mobile...).
+
+   Rappel : ce fichier est chargé APRÈS style.css dans le HTML.
+   En CSS, à règle égale, le fichier chargé en dernier "gagne" :
+   c'est ce qui permet à ces règles de venir SURCHARGER (remplacer)
+   les styles "desktop" définis dans style.css, uniquement quand
+   l'écran est petit. On dit qu'on part du bureau (desktop) et
+   qu'on adapte progressivement vers le mobile ("desktop first"). */
+
+
+/* ============================================================
+   BREAKPOINT 1200px — grands écrans un peu plus petits (petits laptops)
+   ============================================================ */
 @media (max-width:1200px){
-  .container{ padding:0 40px; }
-  .hero__title{ font-size:48px; }
-  .skills-grid{ grid-template-columns:repeat(2,1fr); }
+  .container{ padding:0 40px; }         /* un peu moins de marge latérale que sur très grand écran */
+  .hero__title{ font-size:48px; }       /* titre du hero légèrement réduit */
+  .skills-grid{ grid-template-columns:repeat(2,1fr); } /* 4 colonnes → 2 colonnes de cartes de compétences */
 }
 
-/* =========================================================
-   BREAKPOINT: 992px — tablette / nav mobile
-========================================================= */
+/* ============================================================
+   BREAKPOINT 992px — tablettes : c'est ICI que le menu bascule en mode mobile
+   ============================================================ */
 @media (max-width:992px){
-  .nav{ display:none; }
-  .hamburger{ display:flex; }
+  .nav{ display:none; }        /* on cache complètement le menu horizontal desktop */
+  .hamburger{ display:flex; }  /* et on affiche le bouton "hamburger" à la place */
 
+  /* Le hero passe de 2 colonnes côte à côte à 1 seule colonne empilée */
   .hero__inner{ grid-template-columns:1fr; text-align:center; }
-  .hero__desc{ margin-left:auto; margin-right:auto; }
+  .hero__desc{ margin-left:auto; margin-right:auto; } /* recentre le paragraphe puisque le texte est maintenant centré */
   .hero__actions{ justify-content:center; }
   .hero__stats{ justify-content:center; }
-  .hero__visual{ order:-1; margin-bottom:24px; }
-  .hero__frame{ max-width:320px; }
+  .hero__visual{ order:-1; margin-bottom:24px; } /* "order:-1" fait remonter la photo AU-DESSUS du texte sur mobile */
+  .hero__frame{ max-width:320px; } /* photo un peu plus petite pour laisser de la place */
 
+  /* La section contact passe de 2 colonnes à 1 colonne empilée */
   .contact__grid{ grid-template-columns:1fr; gap:48px; }
 
+  /* On cache le sélecteur de langue et le bouton CV dans le header
+     pour ne pas surcharger la barre sur un écran étroit
+     (ils restent accessibles via le menu mobile / plus bas dans la page) */
   .header__controls .lang-switch,
   .header__controls #resumeBtn{ display:none; }
 }
 
-/* =========================================================
-   BREAKPOINT: 768px — mobile large
-========================================================= */
+/* ============================================================
+   BREAKPOINT 768px — mobile large (grands smartphones)
+   ============================================================ */
 @media (max-width:768px){
-  .container{ padding:0 24px; }
-  .section{ padding:80px 0; }
+  .container{ padding:0 24px; }  /* marges latérales encore réduites */
+  .section{ padding:80px 0; }    /* espacement vertical entre sections réduit (120px → 80px) */
 
   .hero{ padding-top:calc(var(--header-h) + 48px); padding-bottom:72px; }
   .hero__title{ font-size:36px; }
@@ -41,39 +64,39 @@
   .section__title{ font-size:30px; }
   .section__subtitle{ font-size:15.5px; }
 
-  .skills-grid{ grid-template-columns:1fr 1fr; gap:16px; }
+  .skills-grid{ grid-template-columns:1fr 1fr; gap:16px; } /* toujours 2 colonnes mais avec moins d'espace entre elles */
   .skill-card{ padding:24px 20px; }
 
-  .timeline{ padding-left:32px; }
-  .timeline__marker{ left:-32px; width:16px; height:16px; }
+  .timeline{ padding-left:32px; }              /* un peu moins d'espace réservé à la ligne/points */
+  .timeline__marker{ left:-32px; width:16px; height:16px; } /* points de la frise légèrement plus petits */
 
-  .projects-grid{ grid-template-columns:1fr; }
+  .projects-grid{ grid-template-columns:1fr; } /* une seule colonne de projets, empilés verticalement */
 
   .contact__form{ padding:28px; }
   .contact__title{ font-size:28px; }
 
-  .footer__inner{ flex-direction:column; align-items:flex-start; }
+  .footer__inner{ flex-direction:column; align-items:flex-start; } /* footer empilé au lieu de côte à côte */
 }
 
-/* =========================================================
-   BREAKPOINT: 576px — mobile
-========================================================= */
+/* ============================================================
+   BREAKPOINT 576px — petits smartphones
+   ============================================================ */
 @media (max-width:576px){
   .logo{ font-size:21px; }
   .btn{ padding:12px 20px; font-size:13.5px; }
 
   .hero__title{ font-size:29px; }
-  .hero__actions{ flex-direction:column; width:100%; }
-  .hero__actions .btn{ width:100%; }
+  .hero__actions{ flex-direction:column; width:100%; } /* les boutons du hero passent en colonne... */
+  .hero__actions .btn{ width:100%; }                    /* ...et occupent toute la largeur pour rester faciles à toucher */
   .hero__stats{ flex-direction:column; }
   .stat-card{ width:100%; }
 
-  .skills-grid{ grid-template-columns:1fr; }
+  .skills-grid{ grid-template-columns:1fr; } /* une seule colonne de compétences sur très petit écran */
 
   .filters{ gap:8px; }
-  .filter-btn{ padding:8px 14px; font-size:13px; }
+  .filter-btn{ padding:8px 14px; font-size:13px; } /* boutons de filtre plus compacts */
 
-  .floating-chip{ display:none; }
+  .floating-chip{ display:none; } /* on cache les pastilles flottantes : elles prendraient trop de place et se chevaucheraient */
 
   .back-to-top{ right:16px; bottom:16px; width:42px; height:42px; }
 }

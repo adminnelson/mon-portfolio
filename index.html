@@ -1,36 +1,85 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  PORTFOLIO DE NELSON MELI — index.html
+  ============================================================
+  Ce fichier contient toute la STRUCTURE du site (le squelette).
+  Le style visuel (couleurs, espacements...) est dans css/style.css
+  et css/responsive.css. Le comportement (clics, animations...)
+  est dans les fichiers js/main.js, js/language.js et js/theme.js.
+
+  Astuce pour débutant : en HTML, tout ce qui est entre
+  <!--  et  est un commentaire : le navigateur l'ignore
+  complètement, ça sert uniquement à expliquer le code aux humains.-->
+
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nelson Meli — Ingénieur Télécoms &amp; Data Science</title>
-<meta name="description" content="Portfolio de Nelson Meli Djiala, étudiant ingénieur en Télécommunications, Data Science, IA et IoT. Découvrez mes projets, compétences et parcours.">
-<meta name="theme-color" content="#004AC6">
+  <!-- encodage des caractères : permet d'afficher les accents français correctement -->
+  <meta charset="UTF-8">
 
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- indique au navigateur mobile de ne pas "zoomer" artificiellement la page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="responsive.css">
+  <!-- titre affiché dans l'onglet du navigateur -->
+  <title>Nelson Meli — Ingénieur Télécoms &amp; Data Science</title>
+
+  <!-- description utilisée par Google dans les résultats de recherche (SEO) -->
+  <meta name="description" content="Portfolio de Nelson Meli Djiala, étudiant ingénieur en Télécommunications, Data Science, IA et IoT. Découvrez mes projets, compétences et parcours.">
+
+  <!-- couleur de la barre du navigateur sur mobile (Android/Chrome) -->
+  <meta name="theme-color" content="#004AC6">
+
+  <!-- ========== POLICES GOOGLE FONTS ==========
+       "preconnect" prépare la connexion au serveur de Google Fonts
+       avant même de charger les polices, pour gagner en vitesse. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Manrope = police des titres, Inter = police du texte courant,
+       JetBrains Mono = police "code" utilisée pour les petits labels -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- ========== FEUILLES DE STYLE ==========
+       style.css = design principal (couleurs, mise en page, animations)
+       responsive.css = adaptation aux petits écrans (mobile, tablette) -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
 
-<!-- Signal loader (signature motif) -->
+<!--
+  ============================================================
+  PRÉCHARGEUR (écran de chargement)
+  ============================================================
+  Cet écran s'affiche une fraction de seconde le temps que la
+  page se charge complètement. Il est caché automatiquement par
+  js/main.js une fois le chargement terminé (voir "window.addEventListener('load', ...)").
+  aria-hidden="true" = les lecteurs d'écran (accessibilité) l'ignorent,
+  car il n'apporte aucune information utile.
+-->
 <div class="preloader" id="preloader" aria-hidden="true">
+  <!-- petites barres animées façon "barres de réseau 4G/5G" : c'est la
+       signature visuelle télécom du site, réutilisée aussi dans le hero -->
   <div class="signal-bars">
     <span></span><span></span><span></span><span></span>
   </div>
 </div>
 
-<!-- ============ HEADER ============ -->
+<!--
+  ============================================================
+  EN-TÊTE (HEADER) — barre de navigation fixe en haut de page
+  ============================================================
+-->
 <header class="header" id="header">
   <div class="container header__inner">
-    <a href="#accueil" class="logo">Nelson Meli</a>
 
+    <!-- Logo / nom : cliquer dessus ramène en haut de la page (#accueil) -->
+    <a href="#accueil" class="logo">Nelson DJIALA Meli</a>
+
+    <!-- Menu de navigation (visible uniquement sur grand écran, voir responsive.css) -->
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <ul class="nav__list">
+        <!-- Chaque lien pointe vers l'ID d'une section plus bas dans la page (ex : #apropos).
+             La classe "active" est ajoutée automatiquement en JS selon la section visible à l'écran. -->
         <li><a href="#accueil" class="nav__link active" data-i18n="nav.home">Accueil</a></li>
         <li><a href="#apropos" class="nav__link" data-i18n="nav.about">À propos</a></li>
         <li><a href="#competences" class="nav__link" data-i18n="nav.skills">Compétences</a></li>
@@ -40,20 +89,30 @@
       <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
     </nav>
 
+    <!-- Boutons de contrôle à droite du header -->
     <div class="header__controls">
+
+      <!-- Interrupteur de langue FR / EN, géré par js/language.js -->
       <button class="lang-switch" id="langSwitch" aria-label="Changer de langue" title="Changer de langue">
         <span class="lang-option active" data-lang="fr">FR</span>
         <span class="lang-sep">|</span>
         <span class="lang-option" data-lang="en">EN</span>
       </button>
 
+      <!-- Interrupteur thème clair/sombre, géré par js/theme.js.
+           On met les DEUX icônes (soleil et lune) dans le HTML,
+           et le CSS n'affiche que la bonne selon le thème actif. -->
       <button class="theme-switch" id="themeSwitch" aria-label="Basculer le thème sombre">
         <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
 
+      <!-- Bouton "Télécharger CV" : remplace href="#" par le vrai lien vers ton PDF -->
       <a href="#" class="btn btn--gradient btn--sm" id="resumeBtn" data-i18n="nav.resume">Télécharger CV</a>
 
+      <!-- Bouton "hamburger" (3 barres) : visible seulement sur mobile,
+           ouvre/ferme le menu mobile ci-dessous. aria-expanded est mis à jour en JS
+           pour indiquer aux lecteurs d'écran si le menu est ouvert ou fermé. -->
       <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -61,7 +120,14 @@
   </div>
 </header>
 
-<!-- Mobile Menu -->
+<!--
+  ============================================================
+  MENU MOBILE — panneau déroulant affiché sous le header sur petit écran
+  ============================================================
+  Cette liste est une DUPLICATION du menu de navigation ci-dessus,
+  mais stylée différemment pour s'afficher en plein écran sur mobile.
+  js/main.js ajoute/retire la classe "is-open" pour l'afficher ou le cacher.
+-->
 <div class="mobile-menu" id="mobileMenu">
   <ul>
     <li><a href="#accueil" class="mobile-link" data-i18n="nav.home">Accueil</a></li>
@@ -72,10 +138,24 @@
   </ul>
 </div>
 
+<!-- ============================================================
+     <main> regroupe tout le contenu "principal" de la page
+     (bon pour l'accessibilité et le référencement)
+     ============================================================ -->
 <main>
 
-<!-- ============ HERO ============ -->
+<!--
+  ============================================================
+  SECTION HERO — le tout premier bloc visible en arrivant sur le site
+  ============================================================
+  C'est la section la plus importante : elle doit capter l'attention
+  en 3 secondes. Elle est composée de 2 colonnes : texte à gauche,
+  visuel (photo) à droite.
+-->
 <section class="hero" id="accueil">
+
+  <!-- Éléments purement décoratifs en arrière-plan (grille + halos de couleur).
+       aria-hidden="true" car ils ne portent aucune information, juste de l'esthétique. -->
   <div class="hero__bg" aria-hidden="true">
     <div class="hero__grid"></div>
     <div class="hero__glow hero__glow--1"></div>
@@ -83,27 +163,40 @@
   </div>
 
   <div class="container hero__inner">
+
+    <!-- ===== Colonne de gauche : texte ===== -->
+    <!-- la classe "reveal" = animation d'apparition douce au chargement/scroll (voir main.js) -->
     <div class="hero__content reveal">
+
+      <!-- petit badge en haut avec un point vert clignotant -->
       <div class="badge">
         <span class="badge__dot"></span>
         <span data-i18n="hero.badge">DISPONIBLE POUR COLLABORATION</span>
       </div>
 
+      <!-- Titre principal, découpé en 3 morceaux <span> pour pouvoir
+           colorer seulement "systèmes intelligents" avec un dégradé
+           (classe .gradient-text définie dans style.css) -->
       <h1 class="hero__title">
         <span data-i18n="hero.title.pre">Construire des</span>
         <span class="gradient-text" data-i18n="hero.title.mid">systèmes intelligents</span>
         <span data-i18n="hero.title.post">grâce aux données, à l'IA et aux télécoms</span>
       </h1>
 
+      <!-- Chaque élément avec l'attribut data-i18n="..." est une clé de traduction.
+           js/language.js cherche cette clé dans son dictionnaire (FR ou EN)
+           et remplace automatiquement le texte affiché. -->
       <p class="hero__desc" data-i18n="hero.desc">
         Je suis Nelson Meli Djiala, étudiant ingénieur passionné par la Data Science, l'Intelligence Artificielle, les Télécommunications et l'IoT. Je développe des solutions innovantes répondant à des problématiques concrètes.
       </p>
 
+      <!-- Boutons d'action principaux -->
       <div class="hero__actions">
         <a href="#projets" class="btn btn--gradient" data-i18n="hero.cta1">Explorer les Projets</a>
         <a href="#" class="btn btn--outline" data-i18n="hero.cta2">Télécharger CV</a>
       </div>
 
+      <!-- Petites statistiques mises en avant (effet "verre dépoli" = glassmorphism) -->
       <div class="hero__stats">
         <div class="stat-card">
           <span class="stat-card__num">10+</span>
@@ -116,34 +209,54 @@
       </div>
     </div>
 
+    <!-- ===== Colonne de droite : photo / visuel ===== -->
     <div class="hero__visual reveal">
       <div class="hero__frame">
+
+        <!-- Ta photo viendra ici. Si le fichier assets/images/hero-image.jpg
+             n'existe pas (ou ne charge pas), l'attribut onerror cache l'image
+             et affiche à la place le petit placeholder juste en dessous. -->
         <img src="assets/ingenieur.avif" alt="Portrait de Nelson Meli" class="hero__image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+        <!-- Placeholder affiché tant qu'il n'y a pas de vraie photo -->
         <div class="hero__placeholder">
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span>Photo à venir</span>
         </div>
+
+        <!-- Fin liseré dégradé décoratif autour du cadre -->
         <div class="hero__ring"></div>
+
+        <!-- "Chips" flottantes (petites pastilles) qui flottent autour de la photo -->
         <div class="floating-chip floating-chip--1">
           <span class="signal-bars signal-bars--sm"><span></span><span></span><span></span><span></span></span>
           <span>4G/5G</span>
+          <span>-ML</span>
         </div>
         <div class="floating-chip floating-chip--2">
           <span>🐍</span>
-          <span>Python · ML</span>
+          <span>Python...... </span>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Petite flèche animée en bas du hero, invite à scroller. Clic = va à #apropos -->
   <a href="#apropos" class="scroll-cue" aria-label="Défiler vers le bas">
     <span></span>
   </a>
 </section>
 
-<!-- ============ ABOUT / PARCOURS ============ -->
+<!--
+  ============================================================
+  SECTION "À PROPOS" / PARCOURS — frise chronologique (timeline)
+  ============================================================
+-->
 <section class="section" id="apropos">
   <div class="container">
+
+    <!-- En-tête de section réutilisé pour toutes les sections du site :
+         un petit label (eyebrow), un grand titre, un sous-titre -->
     <div class="section__head reveal">
       <span class="eyebrow" data-i18n="about.eyebrow">Parcours</span>
       <h2 class="section__title" data-i18n="about.title">Mon Parcours</h2>
@@ -152,40 +265,50 @@
       </p>
     </div>
 
+    <!-- La frise chronologique : chaque .timeline__item est une étape.
+         .timeline__line (tout en bas) dessine la ligne verticale continue en arrière-plan. -->
     <div class="timeline">
+
       <div class="timeline__item reveal">
-        <div class="timeline__marker"></div>
+        <div class="timeline__marker"></div> <!-- le petit rond coloré sur la ligne -->
         <div class="timeline__card">
           <span class="timeline__date">2024 — Présent</span>
-          <h3 class="timeline__title" data-i18n="about.item1.title">Nexus AI-Telecom</h3>
-          <p class="timeline__desc" data-i18n="about.item1.desc">Focus sur l'intégration des solutions de santé IoT avec des infrastructures cloud avancées.</p>
+          <h3 class="timeline__title" data-i18n="about.item1.title">Formation à SUP'PTIC</h3>
+          <p class="timeline__desc" data-i18n="about.item1.desc">Cursus d'ingénieur en Télécommunications option services reseaux radio mobiles</p>
         </div>
       </div>
 
       <div class="timeline__item reveal">
         <div class="timeline__marker"></div>
         <div class="timeline__card">
-          <span class="timeline__date">2023</span>
+          <span class="timeline__date">JUIN 2023 - SEPTEMBRE 2023</span>
           <h3 class="timeline__title" data-i18n="about.item2.title">Formation &amp; Stages</h3>
-          <p class="timeline__desc" data-i18n="about.item2.desc">Expérience pratique chez Inchtech Sarl sur les architectures logicielles et l'optimisation réseau.</p>
+          <p class="timeline__desc" data-i18n="about.item2.desc">Expérience pratique chez Inchtech Sarl sur la programmation python et l'analyse de donnees.</p>
         </div>
       </div>
 
       <div class="timeline__item reveal">
         <div class="timeline__marker"></div>
         <div class="timeline__card">
-          <span class="timeline__date">2020 — 2024</span>
+          <span class="timeline__date">2021 — 2024</span>
           <h3 class="timeline__title" data-i18n="about.item3.title">Formation à SUP'PTIC</h3>
-          <p class="timeline__desc" data-i18n="about.item3.desc">Cursus d'ingénieur des travaux en Télécommunications.</p>
+          <p class="timeline__desc" data-i18n="about.item3.desc">Cursus d'ingénieur des travaux en Télécommunications option informatique et reseaux.</p>
         </div>
       </div>
 
+      <!-- Ligne verticale décorative qui traverse toute la frise -->
       <div class="timeline__line" aria-hidden="true"></div>
     </div>
   </div>
 </section>
 
-<!-- ============ SKILLS ============ -->
+<!--
+  ============================================================
+  SECTION COMPÉTENCES — 4 cartes avec barres de progression
+  ============================================================
+  "section--alt" applique un fond légèrement différent (voir style.css)
+  pour créer une alternance visuelle entre les sections.
+-->
 <section class="section section--alt" id="competences">
   <div class="container">
     <div class="section__head reveal">
@@ -194,11 +317,19 @@
       <p class="section__subtitle" data-i18n="skills.subtitle">Un arsenal polyvalent sur toute la chaîne technologique</p>
     </div>
 
+    <!-- Grille de 4 cartes (voir .skills-grid en CSS : 4 colonnes qui
+         se réduisent à 2 puis 1 colonne sur petit écran) -->
     <div class="skills-grid">
 
+      <!-- ===== Carte 1 : Télécom ===== -->
       <div class="skill-card reveal">
         <div class="skill-card__icon">📡</div>
         <h3 class="skill-card__title" data-i18n="skills.card1">Télécom</h3>
+
+        <!-- Chaque compétence = une barre. L'attribut data-value="90" indique
+             le pourcentage cible. js/main.js lit cette valeur et anime
+             la largeur de .skill-bar__fill de 0% jusqu'à cette valeur
+             quand la carte devient visible à l'écran. -->
         <div class="skill-bar">
           <div class="skill-bar__head">
             <span>GPON / FTTH</span><span class="skill-bar__pct">90%</span>
@@ -213,6 +344,7 @@
         </div>
       </div>
 
+      <!-- ===== Carte 2 : Data & IA ===== -->
       <div class="skill-card reveal">
         <div class="skill-card__icon">🧠</div>
         <h3 class="skill-card__title" data-i18n="skills.card2">Data &amp; IA</h3>
@@ -230,6 +362,7 @@
         </div>
       </div>
 
+      <!-- ===== Carte 3 : Logiciel ===== -->
       <div class="skill-card reveal">
         <div class="skill-card__icon">💻</div>
         <h3 class="skill-card__title" data-i18n="skills.card3">Logiciel</h3>
@@ -247,6 +380,7 @@
         </div>
       </div>
 
+      <!-- ===== Carte 4 : Cloud & Ops ===== -->
       <div class="skill-card reveal">
         <div class="skill-card__icon">☁️</div>
         <h3 class="skill-card__title" data-i18n="skills.card4">Cloud &amp; Ops</h3>
@@ -268,7 +402,11 @@
   </div>
 </section>
 
-<!-- ============ PROJECTS ============ -->
+<!--
+  ============================================================
+  SECTION PROJETS — grille filtrable
+  ============================================================
+-->
 <section class="section" id="projets">
   <div class="container">
     <div class="section__head reveal">
@@ -277,6 +415,9 @@
       <p class="section__subtitle" data-i18n="projects.subtitle">Des solutions d'ingénierie pour des défis concrets</p>
     </div>
 
+    <!-- Boutons de filtre. L'attribut data-filter="telecom" doit correspondre
+         à un des mots présents dans data-category="..." des cartes ci-dessous.
+         Le bouton "Tous" utilise data-filter="all" (cas spécial géré en JS). -->
     <div class="filters reveal" id="filters">
       <button class="filter-btn active" data-filter="all" data-i18n="filters.all">Tous</button>
       <button class="filter-btn" data-filter="telecom" data-i18n="filters.telecom">Télécom</button>
@@ -286,8 +427,14 @@
       <button class="filter-btn" data-filter="dev" data-i18n="filters.dev">Développement</button>
     </div>
 
+    <!-- Grille de projets. Pour AJOUTER un nouveau projet plus tard,
+         il suffit de copier-coller un bloc <article class="project-card">...</article>
+         et de changer son contenu + son data-category : la grille et les
+         filtres s'adaptent automatiquement, aucun JS à modifier. -->
     <div class="projects-grid" id="projectsGrid">
 
+      <!-- data-category liste (séparés par un espace) toutes les catégories
+           auxquelles appartient ce projet, utilisées par les filtres -->
       <article class="project-card reveal" data-category="iot dev">
         <div class="project-card__top">
           <div class="project-card__glyph">♥</div>
@@ -386,14 +533,21 @@
 
     </div>
 
+    <!-- Message affiché uniquement si un filtre ne retourne aucun projet
+         (caché par défaut grâce à l'attribut "hidden") -->
     <p class="filters-empty" id="filtersEmpty" data-i18n="filters.empty" hidden>Aucun projet ne correspond à ce filtre pour le moment.</p>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
+<!--
+  ============================================================
+  SECTION CONTACT — infos à gauche, formulaire à droite
+  ============================================================
+-->
 <section class="section section--alt" id="contact">
   <div class="container contact__grid">
 
+    <!-- ===== Colonne de gauche : informations de contact ===== -->
     <div class="contact__info reveal">
       <h2 class="contact__title">
         <span data-i18n="contact.title.pre">Bâtissons des technologies</span>
@@ -403,8 +557,10 @@
       <p class="contact__desc" data-i18n="contact.desc">
         Qu'il s'agisse d'un défi technique en IA ou d'un déploiement réseau, je suis prêt à concrétiser votre vision.
       </p>
+      <!-- "mailto:" ouvre directement le logiciel de messagerie de l'utilisateur -->
       <a href="mailto:hello@nelsonmeli.com" class="contact__email">hello@nelsonmeli.com</a>
 
+      <!-- Boutons ronds vers les réseaux sociaux (à remplacer par tes vrais liens) -->
       <div class="contact__socials">
         <a href="#" aria-label="LinkedIn" class="social-btn">in</a>
         <a href="#" aria-label="GitHub" class="social-btn">gh</a>
@@ -412,26 +568,41 @@
       </div>
     </div>
 
+    <!-- ===== Colonne de droite : formulaire de contact =====
+         "novalidate" désactive la validation automatique du navigateur
+         car on gère nous-mêmes la validation en JS (voir main.js)
+         pour pouvoir afficher des messages d'erreur personnalisés. -->
     <form class="contact__form reveal" id="contactForm" novalidate>
+
       <div class="form-group">
         <label for="name" data-i18n="contact.form.name">Nom complet</label>
         <input type="text" id="name" name="name" required>
+        <!-- message d'erreur caché par défaut, affiché par le CSS
+             quand le parent .form-group a la classe "has-error" -->
         <span class="form-error" data-i18n="contact.form.name.error">Merci de renseigner votre nom.</span>
       </div>
+
       <div class="form-group">
         <label for="email" data-i18n="contact.form.email">Adresse email</label>
         <input type="email" id="email" name="email" required>
         <span class="form-error" data-i18n="contact.form.email.error">Merci de renseigner une adresse email valide.</span>
       </div>
+
       <div class="form-group">
         <label for="message" data-i18n="contact.form.message">Message</label>
         <textarea id="message" name="message" rows="5" required></textarea>
         <span class="form-error" data-i18n="contact.form.message.error">Merci de renseigner votre message.</span>
       </div>
+
+      <!-- Le bouton contient à la fois le texte et un petit rond de chargement
+           (.btn__spinner). js/main.js bascule la classe "is-loading" sur
+           le bouton pour afficher l'un ou l'autre pendant l'envoi. -->
       <button type="submit" class="btn btn--gradient btn--block" id="submitBtn">
         <span class="btn__label" data-i18n="contact.form.submit">Envoyer Message</span>
         <span class="btn__spinner" aria-hidden="true"></span>
       </button>
+
+      <!-- Message de succès, affiché uniquement après un envoi réussi -->
       <p class="form-success" id="formSuccess" data-i18n="contact.form.success" hidden>Message envoyé ! Je vous répondrai rapidement.</p>
     </form>
 
@@ -440,7 +611,11 @@
 
 </main>
 
-<!-- ============ FOOTER ============ -->
+<!--
+  ============================================================
+  PIED DE PAGE (FOOTER)
+  ============================================================
+-->
 <footer class="footer">
   <div class="container footer__inner">
     <div class="footer__left">
@@ -455,8 +630,21 @@
   </div>
 </footer>
 
+<!-- Bouton "remonter en haut", caché par défaut (opacity:0 en CSS),
+     rendu visible par js/main.js dès que l'utilisateur a scrollé -->
 <button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
 
+<!--
+  ============================================================
+  SCRIPTS JAVASCRIPT
+  ============================================================
+  Placés en bas de la page pour que le HTML s'affiche d'abord,
+  avant que le navigateur n'exécute le JavaScript (meilleure
+  perception de vitesse pour l'utilisateur).
+  L'ordre compte peu ici car chaque fichier est indépendant,
+  mais on garde language.js et theme.js avant main.js par habitude
+  de lecture (préférences avant interactions générales).
+-->
 <script src="language.js"></script>
 <script src="theme.js"></script>
 <script src="main.js"></script>
